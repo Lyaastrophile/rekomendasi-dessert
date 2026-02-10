@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rekomendasi Dessert</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1 class="judul">
+      REKOMENDASI RESEP<br>
+      MAKANAN PENUTUP
+    </h1>
+
+    <form method="POST" class="form-box">
+      <label class="label">Masukkan bahan</label>
+      <input class="input"
+             type="text"
+             name="bahan"
+             placeholder="contoh : susu, telur"
+             required>
+      <button class="btn" type="submit">Cari Resep</button>
+    </form>
+  </div>
+</body>
+</html>

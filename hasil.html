@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hasil Rekomendasi</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+
+    <h1 class="judul kecil">HASIL REKOMENDASI</h1>
+    <p class="subtext">Bahan kamu: <b>{{ input_user }}</b></p>
+
+    {% if rekomendasi %}
+      <div class="grid-resep">
+        {% for r in rekomendasi %}
+          <div class="card-resep">
+            <div class="nama-resep">{{ r.nama }}</div>
+
+            <a class="btn-mini" href="{{ url_for('detail', id_resep=r.id) }}">lihat resep</a>
+
+            {% if r.status.startswith("Cocok") %}
+              <div class="status ok">{{ r.status }}</div>
+            {% else %}
+              <div class="status warn">{{ r.status }}</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="subtext">Maaf yaa, belum ada resep yang cocok 😭</p>
+    {% endif %}
+
+    <a class="btn-back" href="{{ url_for('index') }}">← Kembali</a>
+
+  </div>
+</body>
+</html>

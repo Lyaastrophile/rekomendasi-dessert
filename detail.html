@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Detail Resep</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="container">
+
+    <h1 class="judul kecil">DETAIL RESEP</h1>
+
+    <div class="detail-box">
+      <div class="detail-judul">{{ resep.nama }}</div>
+
+      <div class="detail-section">
+        <h3>Bahan:</h3>
+        <ul>
+          {% for b in resep.bahan_list %}
+            <li>{{ b }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="detail-section">
+        <h3>Langkah:</h3>
+        {% if resep.langkah_list and resep.langkah_list|length > 0 %}
+          <ol>
+            {% for l in resep.langkah_list %}
+              <li>{{ l }}</li>
+            {% endfor %}
+          </ol>
+        {% else %}
+          <p>(Langkah belum tersedia)</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <a class="btn-back" href="{{ url_for('index') }}">← Kembali</a>
+
+  </div>
+
+</body>
+</html>
